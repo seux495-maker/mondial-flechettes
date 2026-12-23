@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mondial de fléchettes PDC 2027</title>
+<meta name="claude:search" content="Suivi du Championnat du monde de fléchettes PDC 2027 : matchs à venir à l'heure de Paris, tableau complet des 128 joueurs et choix des joueurs à suivre. Darts, Ally Pally, World Darts Championship.">
+<style>
+:root{--bg:#0e1512;--card:#18231e;--line:#2c3d34;--txt:#eef4f0;--mut:#93a89c;--red:#e0483d;--grn:#2fa36b;--gold:#ffc93c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.35 system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+header{padding:16px 16px 0}h1{margin:0;font-size:21px}.maj{color:var(--mut);font-size:13px;margin:4px 0 0}
+nav{position:sticky;top:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px;padding:10px 8px;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1 0 23%;min-width:0;font-size:12.5px;padding:9px 1px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);font-weight:700}
+main{padding:12px 16px 40px;max-width:760px;margin:auto}main.large{max-width:none}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 0 8px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.m.fav{border-color:var(--gold)}.info{font-size:12px;color:var(--mut);margin-bottom:4px}
+.p{display:flex;align-items:center;gap:6px;min-height:30px}
+.p .n{flex:1;min-width:0}.p.win .n{font-weight:700}.p.lose{color:var(--mut)}.p b{min-width:14px;text-align:right}
+.seed{font-size:11px;color:var(--mut)}
+.star{background:none;border:0;padding:2px 4px;font-size:18px;line-height:1;color:var(--mut)}.star.on{color:var(--gold)}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.tours{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tours button{white-space:nowrap;padding:6px 10px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:13px}
+#tab{display:flex;gap:14px;overflow-x:auto;align-items:stretch;padding-bottom:12px}
+.col{flex:0 0 230px;display:flex;flex-direction:column;justify-content:space-around}
+.col h2{margin:0 0 8px;order:-1}.col .m{margin:4px 0}
+#q{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:7px 0}
+.li .n{flex:1;min-width:0}.li>b:first-child{min-width:20px}.pts{color:#ff8a1f;font-size:17px}.etat{font-size:12px;color:var(--mut)}
+</style>
+<header><h1>🎯 Mondial PDC 2027</h1><p class="maj">Alexandra Palace · heures de Paris · données arrêtées au mardi 22 décembre à 23h53 (actualisation automatique les jours de match, pas en direct)</p><p class="maj"># = classement PDC au 30 novembre 2026 · NC = non classé · F femme, H homme · * âge non vérifié</p></header>
+<nav role="tablist"><button data-v="avenir">À venir</button><button data-v="resultats">Résultats</button><button data-v="tableau">Tableau</button><button data-v="surprises">⚡ Surprises</button><button data-v="elimines">Éliminés</button><button data-v="stats">Stats</button><button data-v="joueurs">Mes joueurs</button></nav>
+<main id="main"></main>
+<style>.m.surp{background:#3a2412;border-left:5px solid #ff8a1f}.badge{display:inline-block;background:#ff8a1f;color:#1a0d00;font-size:11px;font-weight:700;border-radius:20px;padding:2px 8px;margin-bottom:4px}
+.eclair{margin:0;white-space:nowrap}
+.sets{margin-bottom:14px}
+.filtres{display:flex;gap:8px;margin-bottom:8px}.filtres select{flex:1;min-width:0;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+details summary{cursor:pointer}
+.bloc{border:1px solid #ff8a1f;background:#3a2412;border-radius:9px;padding:10px;margin-bottom:12px}.bloc p{margin:6px 0 0}
+.nom{cursor:pointer;text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:3px}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;width:min(92vw,460px);max-height:85vh;padding:14px}dialog::backdrop{background:#000a}dialog h3{margin:0 0 6px;font-size:17px}#fermer{width:100%;margin-top:12px;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}</style>
+<dialog id="dlg"><div id="detail"></div><button id="fermer">Fermer</button></dialog>
+<script>
+// 1er tour, dans l'ordre du tableau : Joueur A|tête de série|score|Joueur B (tête de série entre parenthèses pour A)
+const R1=`Luke Littler|1|3-0|Christian Kist;Maik Kuivenhoven||2-3|Adam Sevada;Joe Cullen|32|3-1|Tommy Morris;Scott Williams||3-0|Jeffrey de Zwaan;Chris Dobey|16|2-3|Cor Dekker;Ian White||3-0|Kam Weng Cheng;Kevin Doets|17|3-0|Dawid Herberg;Connor Scutt||3-1|Carl Wilson;James Wade|8|0-3|Beau Greaves;Gabriel Clemens||3-2|Mal Cuming;Cameron Menzies|25|0-3|Jack Drayton;Jeffrey de Graaf||3-0|David Fidler;Nathan Aspinall|9|3-1|Jimmy van Schie;Callan Rydz||3-0|Kaya Baysal;Rob Cross|24|3-0|Derek Coulson;Ricardo Pietreczko||3-0|Daniel Klose;Luke Humphries|4|3-0|Owen Bates;Bradley Brooks||3-2|Paul Krohne;William O'Connor|29|3-0|Lihao Wen;Ritchie Edhouse||3-1|Darius Labanauskas;Josh Rock|13|1-3|Adam Gawlas;James Hurrell||2-3|Charlie Manby;Jermaine Wattimena|20|3-0|Jesus Salate;Ricky Evans||3-0|Darryl Pilgrim;Jonny Clayton|5|2-3|Joe Hunt;Cristo Reyes||1-3|Archie Self;Andrew Gilding|28|3-0|Lok Yin Lee;Kim Huybrechts||0-3|Haruki Muramatsu;Martin Schindler|12|3-1|Mario Vandenbogaerde;Karel Sedlacek||3-0|David Munyua;Krzysztof Ratajski|21|3-0|Jim Long;Sebastian Bialecki||1-3|Christian Perez;Gian van Veen|2|3-0|Fred Krueger;Peter Wright||1-3|Henry Coates;Daryl Gurney|31|3-0|Andras Borbely;Mensur Suljovic||3-0|Stef Kosters;Danny Noppert|15|3-2|Brayden Hall;Justin Hood||3-1|Daniel Larsson;Gary Anderson|18|3-0|Jurjen van der Velde;Michael Smith||3-0|Brody Klinge;Ross Smith|7|3-1|Rusty-Jake Rodriguez;Rob Owen||3-0|David Cameron;Niels Zonneveld|26|3-0|Gary Mawson;Madars Razma||1-3|Paolo Nebrida;Stephen Bunting|10|3-0|Motomu Sakai;Lukas Wenig||3-0|Vicky Pruim;Dirk van Duijvenbode|23|3-1|Rudie van Staden;Raymond van Barneveld||3-1|Gemma Hayter;Gerwyn Price|3|2-3|Raymond Smith;Alan Soutar||3-0|Alexander Merkx;Niko Springer|30|3-2|Tom Bissell;Brendan Dolan||2-3|Ryuta Arihara;Ryan Searle|14|3-2|Tom Sykes;Mickey Mansell||0-3|Cam Crabtree;Luke Woodhouse|19|3-2|Ben Robb;Richard Veenstra||0-3|Man Lok Leung;Michael van Gerwen|6|3-0|José Marques;Keane Barry||3-1|Fallon Sherrock;Ryan Joyce|27|3-2|Leon Weber;Mike De Decker||2-3|Nitin Kumar;Wessel Nijman|11|3-2|Jamai van den Herik;Max Hopp||3-2|Greg Ritchie;Damon Heta|22|3-2|Anton Östlund;Dave Chisnall||3-0|Lisa Ashton`;
+
+// Résultats des tours suivants : "tour-match":[score A, score B]
+const RES={"2-1":[3,0],"2-2":[0,3],"2-3":[3,1],"2-4":[3,1],"2-5":[3,2],"2-6":[3,2],"2-7":[1,3],"2-8":[3,0],"2-9":[3,0],"2-10":[2,3],"2-11":[3,1],"2-12":[3,0],"2-13":[2,3],"2-14":[3,1],"2-15":[3,0],"2-16":[3,1],"2-17":[3,0],"2-18":[3,2],"2-19":[1,3],"2-20":[3,0],"2-21":[3,1],"2-22":[3,2],"2-23":[3,0],"2-24":[1,3]};
+// Programme : [date, heure de Paris, n° des matchs dans l'ordre de passage, tour (2 par défaut, 3 = 3e tour... 7 = finale)]
+const MAJ="2026-12-22 23h53"; // date et heure de Paris des dernières données
+const PROG=[["2026-12-21","13h30",[10,16,11,8]],["2026-12-21","20h00",[15,13,9,7]],["2026-12-22","13h30",[18,22,19,23]],["2026-12-22","20h00",[24,20,17,21]],["2026-12-23","13h30",[26,30,25,28]],["2026-12-23","20h00",[31,27,29,32]]];
+const NOMS=["1er tour","2e tour","3e tour","8es de finale","Quarts","Demi-finales","Finale"];
+const DATES={3:"27 au 29 décembre",4:"29 et 30 décembre",5:"vendredi 1er janvier",6:"samedi 2 janvier",7:"dimanche 3 janvier"};
+
+const seed={},T=[[]];
+R1.split(";").forEach(s=>{const[a,t,sc,b]=s.split("|");if(t)seed[a]=+t;T[0].push({a,b,s:sc.split("-").map(Number)})});
+for(let r=2;r<=7;r++){const prev=T[r-2],cur=[];for(let i=0;i<prev.length;i+=2)cur.push({a:vainqueur(prev[i]),b:vainqueur(prev[i+1]),s:RES[r+"-"+(i/2+1)]});T.push(cur)}
+function vainqueur(m){return m.s?(m.s[0]>m.s[1]?m.a:m.b):null}
+PROG.forEach(([d,h,l,t=2])=>l.forEach((n,i)=>Object.assign(T[t-1][n-1],{d,h,o:i+1})));
+T.forEach((t,r)=>t.forEach((m,i)=>{m.r=r;m.i=i}));
+const JOUEURS=T[0].flatMap(m=>[m.a,m.b]).sort((x,y)=>x.localeCompare(y,"fr"));
+
+const H2H={"Gary Anderson|Michael Smith": {"t": [14, 14], "m": [["08/10/2024", "World Grand Prix", "Gary Anderson", "2-1 sets"], ["15/07/2024", "World Matchplay", "Michael Smith", "10-5"], ["27/09/2023", "Players Championship 22", "Michael Smith", "6-5"], ["04/09/2023", "Players Championship 20", "Michael Smith", "6-4"], ["12/06/2023", "Players Championship 13", "Michael Smith", "8-7"], ["04/06/2022", "US Masters", "Michael Smith", "8-3"], ["28/04/2022", "Premier League", "Michael Smith", "6-2"], ["01/04/2022", "Players Championship 9", "Gary Anderson", "6-4"], ["17/03/2022", "Premier League", "Gary Anderson", "6-4"], ["10/03/2022", "Premier League", "Michael Smith", "6-1"]]}, "Daryl Gurney|Mensur Suljovic": {"t": [11, 6], "m": [["26/04/2025", "Austrian Darts Open", "Daryl Gurney", "6-1"], ["25/09/2024", "Players Championship 23", "Daryl Gurney", "6-1"], ["18/10/2023", "Players Championship 25", "Daryl Gurney", "6-3"], ["14/09/2020", "Players Championship 16", "Mensur Suljovic", "6-0"], ["11/07/2020", "Players Championship 12", "Mensur Suljovic", "6-4"], ["18/04/2019", "Premier League", "Mensur Suljovic", "8-5"], ["28/03/2019", "Premier League", "Daryl Gurney", "7-3"], ["22/04/2018", "Austrian Darts Open", "Mensur Suljovic", "6-1"], ["22/03/2018", "Premier League", "Daryl Gurney", "7-3"], ["27/07/2017", "World Matchplay", "Daryl Gurney", "16-13"]]}, "Dirk van Duijvenbode|Raymond van Barneveld": {"t": [1, 4], "m": [["31/07/2024", "Players Championship 15", "Raymond van Barneveld", "6-1"], ["06/05/2023", "Belgian Darts Open", "Dirk van Duijvenbode", "6-3"], ["04/08/2021", "Players Championship 23", "Raymond van Barneveld", "6-5"], ["20/12/2015", "Championnat du monde", "Raymond van Barneveld", "3-0 sets"], ["26/09/2015", "Players Championship 16", "Raymond van Barneveld", "6-4"]]}, "Wessel Nijman|Max Hopp": {"t": [1, 0], "m": [["05/05/2026", "Players Championship 14", "Wessel Nijman", "8-1"]]}, "Luke Littler|Scott Williams": {"t": [1, 1], "m": [["01/04/2025", "Players Championship 10", "Scott Williams", "6-4"], ["11/03/2025", "Players Championship 5", "Luke Littler", "6-2"]]}, "Adam Gawlas|Jermaine Wattimena": {"t": [0, 1], "m": [["23/09/2026", "Players Championship 30", "Jermaine Wattimena", "6-2"]]}, "Danny Noppert|Justin Hood": {"t": [2, 3], "m": [["17/02/2026", "Players Championship 4", "Danny Noppert", "6-3"], ["23/12/2025", "Championnat du monde", "Justin Hood", "3-2 sets"], ["26/08/2025", "Players Championship 25", "Justin Hood", "6-2"], ["03/07/2024", "Players Championship 14", "Justin Hood", "6-3"], ["02/07/2024", "Players Championship 13", "Danny Noppert", "6-2"]]}, "Luke Humphries|Bradley Brooks": {"t": [6, 2], "m": [["05/11/2026", "Players Championship 34", "Luke Humphries", "6-1"], ["26/08/2026", "Players Championship 28", "Luke Humphries", "6-5"], ["02/10/2025", "Players Championship 30", "Bradley Brooks", "6-2"], ["01/10/2025", "Players Championship 29", "Luke Humphries", "6-4"], ["09/09/2025", "Players Championship 26", "Bradley Brooks", "6-2"], ["06/05/2023", "Belgian Darts Open", "Luke Humphries", "6-5"], ["22/10/2022", "Players Championship 27", "Luke Humphries", "6-1"], ["10/09/2019", "Players Championship 23", "Luke Humphries", "6-3"]]}, "Michael van Gerwen|Keane Barry": {"t": [3, 0], "m": [["19/12/2023", "Championnat du monde", "Michael van Gerwen", "3-0"], ["30/04/2023", "Dutch Darts Championship", "Michael van Gerwen", "6-2"], ["26/02/2022", "International Darts Open", "Michael van Gerwen", "6-4"]]}, "Nathan Aspinall|Callan Rydz": {"t": [1, 3], "m": [["03/04/2022", "Players Championship 11", "Nathan Aspinall", "6-2"], ["04/03/2022", "UK Open", "Callan Rydz", "10-9"], ["29/12/2021", "Championnat du monde", "Callan Rydz", "4-0 sets"], ["26/02/2021", "Players Championship 2", "Callan Rydz", "7-2"]]}, "Niels Zonneveld|Paolo Nebrida": {"t": [0, 0], "m": []}, "Niko Springer|Ryuta Arihara": {"t": [0, 0], "m": []}, "Ryan Joyce|Nitin Kumar": {"t": [0, 0], "m": []}, "Raymond Smith|Alan Soutar": {"t": [0, 0], "m": []}, "Stephen Bunting|Lukas Wenig": {"t": [0, 0], "m": []}, "Gian van Veen|Henry Coates": {"t": [0, 0], "m": []}};
+function historique(a,b){
+ let k=a+"|"+b,d=H2H[k],x=a,y=b;if(!d&&H2H[b+"|"+a]){d=H2H[b+"|"+a];x=b;y=a}
+ let h=`<h3>${x} – ${y}</h3>`;
+ if(!d)return h+`<p class="etat">Historique non récupéré pour ce match.</p>`;
+ if(!d.m.length)return h+`<p class="etat">Aucune confrontation précédente recensée (source : DartScores).</p>`;
+ const n=d.t[0]+d.t[1];
+ h+=`<p>Bilan : ${x} <b>${d.t[0]}</b> – <b>${d.t[1]}</b> ${y}</p><p class="etat">${n>10?"Les 10 dernières sur "+n:n+" confrontation"+(n>1?"s":"")+" recensée"+(n>1?"s":"")} · score du vainqueur, en manches sauf mention « sets »</p>`;
+ return h+d.m.map(([j,e,w,s])=>`<div class="li"><div class="n"><b>${w}</b> ${s}<div class="etat">${j} · ${e}</div></div></div>`).join("")+`<p class="etat">Source : DartScores, dont l'archive peut être incomplète.</p>`}
+const SETS={"Gian van Veen|Henry Coates":[[3,2],[3,2],[3,2]],"Stephen Bunting|Lukas Wenig":[[3,0],[3,1],[3,0]],"Gary Anderson|Michael Smith":[[3,0],[3,1],[3,0]],"Joe Cullen|Tommy Morris":[[3,2],[3,0],[1,3],[3,0]],"Max Hopp|Greg Ritchie":[[1,3],[3,1],[1,3],[3,1],[3,0]],"Luke Littler|Christian Kist":[[3,0],[3,1],[3,2]],"Scott Williams|Jeffrey de Zwaan":[[3,2],[3,1],[3,0]],"Jack Drayton|Cameron Menzies":[[3,2],[3,2],[3,0]],"Callan Rydz|Kaya Baysal":[[3,2],[3,1],[3,2]],"Adam Sevada|Maik Kuivenhoven":[[3,1],[2,3],[2,3],[3,2],[3,1]],"Niels Zonneveld|Gary Mawson":[[3,1],[3,1],[3,1]],"Beau Greaves|James Wade":[[3,1],[3,0],[3,2]],"Archie Self|Cristo Reyes":[[3,2],[2,3],[3,0],[3,1]],"Charlie Manby|James Hurrell":[[3,0],[1,3],[3,0],[2,3],[6,5]],"Joe Hunt|Jonny Clayton":[[3,2],[3,2],[0,3],[1,3],[3,1]],"Haruki Muramatsu|Kim Huybrechts":[[3,2],[3,0],[3,1]],"Rob Cross|Derek Coulson":[[3,1],[3,2],[3,1]],"Ross Smith|Rusty-Jake Rodriguez":[[3,1],[2,3],[3,0],[3,1]],"Justin Hood|Daniel Larsson":[[3,1],[3,1],[0,3],[3,0]],"Daryl Gurney|Andras Borbely":[[3,0],[3,2],[3,0]],"Alan Soutar|Alexander Merkx":[[3,2],[3,2],[3,2]],"Karel Sedlacek|David Munyua":[[3,0],[3,1],[3,1]],"Raymond van Barneveld|Gemma Hayter":[[3,0],[2,3],[3,0],[3,0]],"Luke Humphries|Owen Bates":[[3,0],[3,2],[3,0]],"Mensur Suljovic|Stef Kosters":[[3,1],[3,0],[3,0]],"Ritchie Edhouse|Darius Labanauskas":[[2,3],[3,1],[3,0],[3,0]],"Bradley Brooks|Paul Krohne":[[2,3],[1,3],[3,2],[3,0],[3,0]],"Jermaine Wattimena|Jesus Salate":[[3,2],[3,0],[3,1]],"Raymond Smith|Gerwyn Price":[[2,3],[3,2],[1,3],[3,1],[3,1]],"Martin Schindler|Mario Vandenbogaerde":[[2,3],[3,0],[3,1],[3,1]],"Cam Crabtree|Mickey Mansell":[[3,1],[3,2],[3,2]],"Keane Barry|Fallon Sherrock":[[3,0],[3,0],[1,3],[3,2]],"Michael van Gerwen|José Marques":[[3,2],[3,2],[3,0]],"Nitin Kumar|Mike De Decker":[[1,3],[3,2],[3,2],[0,3],[3,0]],"Ricardo Pietreczko|Daniel Klose":[[3,2],[3,1],[3,2]],"Nathan Aspinall|Jimmy van Schie":[[1,3],[3,1],[3,2],[3,1]],"Kevin Doets|Connor Scutt":[[3,1],[2,3],[3,2],[3,1]],"Beau Greaves|Gabriel Clemens":[[2,3],[1,3],[3,0],[3,0],[3,0]],"Luke Littler|Adam Sevada":[[3,0],[3,0],[3,2]],"Ritchie Edhouse|William O'Connor":[[2,3],[3,1],[3,1],[1,3],[3,1]],"Krzysztof Ratajski|Christian Perez":[[3,0],[1,3],[3,2],[3,2]],"Adam Gawlas|Charlie Manby":[[3,2],[1,3],[3,1],[3,0]],"Rob Cross|Ricardo Pietreczko":[[3,2],[3,2],[3,1]],"Martin Schindler|Karel Sedlacek":[[3,2],[3,1],[3,2]],"Archie Self|Joe Hunt":[[2,3],[3,1],[1,3],[3,0],[4,2]],"Luke Humphries|Bradley Brooks":[[3,0],[3,2],[3,0]],"Callan Rydz|Nathan Aspinall":[[3,1],[3,1],[1,3],[3,2]],"Daryl Gurney|Mensur Suljovic":[[0,3],[2,3],[3,2],[3,0],[3,1]],"Niels Zonneveld|Paolo Nebrida":[[3,2],[2,3],[3,2],[0,3],[3,0]],"Justin Hood|Danny Noppert":[[3,2],[1,3],[3,2],[3,2]],"Scott Williams|Joe Cullen":[[3,1],[3,1],[3,2]],"Cor Dekker|Ian White":[[3,0],[1,3],[3,2],[3,2]],"Andrew Gilding|Haruki Muramatsu":[[3,0],[1,3],[3,1],[3,2]],"Jack Drayton|Jeffrey de Graaf":[[2,3],[3,0],[2,3],[3,0],[3,0]],"Raymond van Barneveld|Dirk van Duijvenbode":[[3,0],[2,3],[3,0],[3,2]]};
+// manches de chaque set, clé « vainqueur|perdant »
+function blocSets(m){if(!m.s)return"";const g=vainqueur(m),p=g===m.a?m.b:m.a,l=SETS[g+"|"+p],k=g===m.a?0:1;
+ const tete=`<h3>${m.a} ${m.s[0]} – ${m.s[1]} ${m.b}</h3>`;
+ if(!l)return`<div class="sets">${tete}<p class="etat">Détail des sets non récupéré.</p></div>`;
+ return`<div class="sets">${tete}<p class="etat">Manches par set</p>`+l.map((x,i)=>`<div class="li"><div class="n">Set ${i+1}</div><b>${x[k]} – ${x[1-k]}</b></div>`).join("")+`<p class="etat">Source : PDC</p></div>`}
+let fav=new Set(),seul=false,vue="avenir";
+try{fav=new Set(JSON.parse(localStorage.getItem("pdc27fav")||"[]"));vue=localStorage.getItem("pdc27vue")||vue}catch(e){}
+const $=id=>document.getElementById(id);
+const etoile=n=>`<button class="star ${fav.has(n)?"on":""}" data-j="${n}" aria-label="Suivre ${n}" aria-pressed="${fav.has(n)}">${fav.has(n)?"★":"☆"}</button>`;
+const RANG={"Kevin Doets": 17, "Connor Scutt": 55, "Beau Greaves": 73, "Gabriel Clemens": 43, "Luke Littler": 1, "Adam Sevada": 158, "Jermaine Wattimena": 20, "Ricky Evans": 46, "Cor Dekker": 80, "Ian White": 59, "Andrew Gilding": 28, "Jeffrey de Graaf": 40, "Joe Cullen": 32, "Scott Williams": 51, "Tommy Morris": 69, "Max Hopp": 63, "Greg Ritchie": 100, "Christian Kist": 81, "Jeffrey de Zwaan": 101, "Cameron Menzies": 25, "Callan Rydz": 42, "Wessel Nijman": 11, "Jamai van den Herik": 223, "Maik Kuivenhoven": 61, "Niels Zonneveld": 26, "James Wade": 8, "Chris Dobey": 16, "Madars Razma": 49, "Paolo Nebrida": 138, "Lukas Wenig": 65, "Gian van Veen": 2, "Gary Anderson": 18, "Jurjen van der Velde": 99, "Kim Huybrechts": 44, "Rob Cross": 24, "Derek Coulson": 116, "Ross Smith": 7, "Rusty-Jake Rodriguez": 118, "Michael Smith": 37, "Justin Hood": 39, "Daryl Gurney": 31, "Andras Borbely": 188, "Alan Soutar": 56, "Alexander Merkx": 91, "Ryan Searle": 14, "Tom Sykes": 74, "Cristo Reyes": 62, "Archie Self": 151, "James Hurrell": 45, "Charlie Manby": 78, "Jonny Clayton": 5, "Joe Hunt": 84, "Damon Heta": 22, "Anton Östlund": 131, "Sebastian Bialecki": 41, "Rob Owen": 60, "Josh Rock": 13, "Adam Gawlas": 98, "Karel Sedlacek": 38, "Raymond van Barneveld": 50, "Luke Humphries": 4, "Owen Bates": 96, "Niko Springer": 30, "Tom Bissell": 76, "Mensur Suljovic": 53, "Stef Kosters": 230, "Ritchie Edhouse": 58, "Darius Labanauskas": 87, "Dirk van Duijvenbode": 23, "Stephen Bunting": 10, "Bradley Brooks": 52, "Paul Krohne": 145, "Gerwyn Price": 3, "Raymond Smith": 158, "Darryl Pilgrim": 79, "Brendan Dolan": 47, "Ryan Joyce": 27, "Leon Weber": 92, "Peter Wright": 36, "Henry Coates": 85, "Martin Schindler": 12, "Mario Vandenbogaerde": 71, "Mickey Mansell": 48, "Cam Crabtree": 67, "Keane Barry": 54, "Michael van Gerwen": 6, "William O'Connor": 29, "Richard Veenstra": 57, "Dave Chisnall": 33, "Lisa Ashton": 158, "Krzysztof Ratajski": 21, "Jim Long": 86, "Danny Noppert": 15, "Mike De Decker": 35, "Ricardo Pietreczko": 34, "Daniel Klose": 135, "Nathan Aspinall": 9, "Jimmy van Schie": 89, "Luke Woodhouse": 19, "Jesus Salate": 228};
+const AGE={"Gary Mawson": 63, "Raymond van Barneveld": 59, "Jim Long": 58, "Derek Coulson": 58, "David Cameron": 57, "Gary Anderson": 56, "Andrew Gilding": 56, "Peter Wright": 56, "Andras Borbely": 21, "Henry Coates": 20, "Jack Drayton": 20, "Luke Littler": 19, "Archie Self": 17, "Kaya Baysal": 16, "Michael van Gerwen": "37*", "Luke Humphries": "31*", "Gerwyn Price": "41*", "Gian van Veen": "24*", "Jonny Clayton": "52*", "James Wade": "43*", "Ross Smith": "37*", "Nathan Aspinall": "35*", "Stephen Bunting": "41*", "Wessel Nijman": "26*", "Martin Schindler": "30*", "Josh Rock": "25*", "Ryan Searle": "39*", "Danny Noppert": "35*", "Chris Dobey": "36*", "Luke Woodhouse": "38*", "Jermaine Wattimena": "38*", "Krzysztof Ratajski": "49*", "Damon Heta": "39*", "Dirk van Duijvenbode": "34*", "Rob Cross": "36*", "Daryl Gurney": "40*", "Joe Cullen": "37*", "Dave Chisnall": "46*", "Michael Smith": "36*", "Callan Rydz": "28*", "Gabriel Clemens": "43*", "Kim Huybrechts": "41*", "Brendan Dolan": "53*", "Beau Greaves": 22, "Fallon Sherrock": "32*", "Mensur Suljovic": "54*", "Jamai van den Herik": 23, "Brayden Hall": 23, "David Fidler": 22, "Charlie Manby": 21};
+const FEMMES=["Beau Greaves","Gemma Hayter","Fallon Sherrock","Lisa Ashton","Vicky Pruim"];
+const lien=n=>`<span class="nom" data-n="${n}" tabindex="0" role="button">${n}</span>`;
+const nomTS=n=>lien(n)+` <span class="seed">${RANG[n]?"#"+RANG[n]:"NC"} · ${FEMMES.includes(n)?"F":"H"} · ${AGE[n]?String(AGE[n]).replace("*"," ans*"):"âge ?"}${typeof AGE[n]==="number"?" ans":""}</span>`;
+const suivi=m=>fav.has(m.a)||fav.has(m.b);
+const jour=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+
+function ligne(m,k){const n=k?m.b:m.a;
+ if(!n){const src=T[m.r-1][m.i*2+k];return `<div class="p lose"><span class="n">${src.a&&src.b?"Vainqueur "+src.a+" / "+src.b:"À déterminer"}</span></div>`}
+ const c=m.s?(vainqueur(m)===n?"win":"lose"):"";
+ return `<div class="p ${c}">${etoile(n)}<span class="n">${nomTS(n)}</span>${m.s?`<b>${m.s[k]}</b>`:vue==="avenir"?eclair(n):""}</div>`}
+// pastille sur la même ligne que le nom : total des places gagnées par ses surprises
+function eclair(n){const l=T.flat().map(surprise).filter(u=>u&&u.g===n);if(!l.length)return"";
+ const t=l.reduce((a,u)=>a+(u.n||0),0);return `<span class="badge eclair">⚡${t?"+"+t:""}</span>`}
+function surprise(m){if(!m.s)return null;const g=vainqueur(m),p=g===m.a?m.b:m.a,rg=RANG[g],rp=RANG[p];
+ if(!rp||(rg&&rg<=rp))return null;return{g,p,rg,rp,n:rg?rg-rp:null}}
+const places=n=>n+" place"+(n>1?"s":"");
+function blocSurprise(m){const u=surprise(m);if(!u)return"";
+ const l=T.slice(0,m.r+1).flatMap((t,r)=>t.map(x=>surprise(x)).filter(x=>x&&x.g===u.g).map(x=>({...x,r})));
+ const total=l.reduce((a,x)=>a+(x.n||0),0),inconnu=l.some(x=>x.n===null);
+ return `<div class="bloc"><b>⚡ Surprise : ${u.g} (${u.rg?"#"+u.rg:"NC"}) bat ${u.p} (#${u.rp})</b><p>${u.n?"Écart sur ce match : <b>"+places(u.n)+"</b>":"Écart non calculable : vainqueur non classé"}</p>
+ <p class="etat">${l.map(x=>NOMS[x.r]+" contre "+x.p+" : "+(x.n?"+"+x.n:"non calculable")).join("<br>")}</p>
+ <p>Cumul pour ${u.g} : <b>${total?places(total):"non calculable"}</b>${total&&inconnu?" (hors écarts non calculables)":""}</p></div>`}
+const carte=(m,info)=>`<div class="m ${suivi(m)?"fav":""} ${surprise(m)?"surp":""}" ${m.a&&m.b?`data-h="${m.r}-${m.i}" tabindex="0" role="button" style="cursor:pointer"`:""}>${info?`<div class="info">${info}</div>`:""}${surprise(m)?`<span class="badge">⚡ Surprise${surprise(m).n?" · +"+places(surprise(m).n):""}</span>`:""}${ligne(m,0)}${ligne(m,1)}</div>`;
+
+function avenir(){
+ let h=`<label class="chk"><input type="checkbox" id="seul" ${seul?"checked":""}> Seulement mes joueurs</label>`,dernier="",nb=0;
+ [...PROG].sort((a,b)=>(a[0]+a[1]).localeCompare(b[0]+b[1])).forEach(([d,heure,l,t=2])=>{const ms=l.map(n=>T[t-1][n-1]).filter(m=>!m.s&&(!seul||suivi(m)));if(!ms.length)return;
+  if(d!==dernier){h+=`<h2>${jour(d)}</h2>`;dernier=d}
+  ms.forEach(m=>{nb++;h+=carte(m,`Session de ${heure} · ${m.o}<sup>${m.o===1?"er":"e"}</sup> match${t>2?" · "+NOMS[t-1]:""}${d+" "+heure<MAJ?" · résultat pas encore intégré":""}`)})});
+ for(let r=2;r<7;r++){const ms=T[r].filter(m=>!m.s&&!m.d&&(seul?suivi(m):r===2&&(m.a||m.b)));
+  if(!ms.length&&(seul||r===2||T[r].every(m=>m.s||m.d)))continue;
+  h+=`<h2>${NOMS[r]} · ${DATES[r+1]}</h2>`;
+  if(r===2)h+=`<p class="etat">Sessions du 27 au 29 à 13h30 et 20h00, ordre des matchs pas encore connu.</p>`;
+  ms.forEach(m=>{nb++;h+=carte(m,"")})}
+ if(seul&&!nb)h+=`<p class="etat">Aucun match à venir pour vos joueurs. Choisissez-en dans « Mes joueurs ».</p>`;
+ return h}
+
+// tour le plus avancé d'abord, puis les sessions les plus récentes
+function resultats(){const cle=m=>m.d?m.d+" "+m.h+" "+m.o:"";
+ return T.map((t,r)=>{const ms=t.filter(m=>m.s).sort((a,b)=>cle(b).localeCompare(cle(a)));
+  return ms.length?`<h2>${NOMS[r]}</h2>`+ms.map(m=>carte(m,m.d?jour(m.d)+" · session de "+m.h:"")).join(""):""}).reverse().join("")}
+// éliminés : tour le plus avancé d'abord, du mieux au moins bien classé, score vu du perdant
+function elimines(){const rg=m=>RANG[vainqueur(m)===m.a?m.b:m.a]||999;
+ const h=T.map((t,r)=>{const ms=t.filter(m=>m.s).sort((a,b)=>rg(a)-rg(b));
+  return ms.length?`<h2>Éliminés au ${NOMS[r].toLowerCase()} (${ms.length})</h2>`.replace("au 8es","en 8es").replace("au quarts","en quarts").replace("au demi-finales","en demi-finales").replace("au finale","en finale")+ms.map(m=>{const g=vainqueur(m),p=g===m.a?m.b:m.a;
+   return `<div class="li" data-h="${m.r}-${m.i}" tabindex="0" role="button" style="cursor:pointer"><div class="n">${etoile(p)}${nomTS(p)}<div class="etat">Battu par ${lien(g)} <span class="seed">${RANG[g]?"#"+RANG[g]:"NC"}</span>${m.d?" · "+jour(m.d):""}${surprise(m)?" · ⚡ surprise":""}</div></div><b class="pts" data-t="${m.r}-${m.i}" tabindex="0" role="button" aria-label="Voir dans le tableau" style="padding:10px 0 10px 14px">${Math.min(...m.s)}-${Math.max(...m.s)}</b></div>`}).join(""):""}).reverse().join("");
+ return h||`<p class="etat">Aucun éliminé pour le moment.</p>`}
+// classement des joueurs par places cumulées, puis les plus gros exploits sur un match
+function surprises(){const l=T.flat().map(m=>({m,u:surprise(m)})).filter(x=>x.u);
+ const tot={};l.forEach(({u})=>{const t=tot[u.g]||(tot[u.g]={g:u.g,n:0,v:0,nc:0});t.v++;u.n?t.n+=u.n:t.nc++});
+ const li=(rang,titre,sous,val,m)=>`<div class="li" ${m?`data-h="${m.r}-${m.i}" tabindex="0" role="button" style="cursor:pointer"`:""}><b>${rang}</b><div class="n">${titre}<div class="etat">${sous}</div></div><b class="pts">${val}</b></div>`;
+ const c=Object.values(tot).filter(t=>t.n).sort((a,b)=>b.n-a.n),g=l.filter(x=>x.u.n).sort((a,b)=>b.u.n-a.u.n),nc=l.filter(x=>!x.u.n);
+ return `<h2>Classement des joueurs (places cumulées)</h2>`+c.map((t,i)=>li(i+1,etoile(t.g)+nomTS(t.g),t.v+(t.v>1?" victoires":" victoire")+" contre mieux classé"+(t.nc?" · "+t.nc+" sans écart calculable":""),"+"+t.n)).join("")
+ +`<h2>Les plus grosses surprises sur un match</h2>`+g.map(({m,u},i)=>li(i+1,`${lien(u.g)} <span class="seed">#${u.rg}</span> bat ${lien(u.p)} <span class="seed">#${u.rp}</span>`,NOMS[m.r],"+"+u.n,m)).join("")
+ +(nc.length?`<h2>Victoires de joueurs non classés</h2>`+nc.map(({m,u})=>li("⚡",`${lien(u.g)} <span class="seed">NC</span> bat ${lien(u.p)} <span class="seed">#${u.rp}</span>`,NOMS[m.r],"",m)).join(""):"")}
+function tableau(){
+ return `<div class="tours">${NOMS.map((n,r)=>`<button data-col="${r}">${n}</button>`).join("")}</div><div id="tab">${T.map((t,r)=>`<div class="col" id="c${r}"><h2>${NOMS[r]}</h2>${t.map(m=>carte(m,m.d&&!m.s?jour(m.d)+" · "+m.h:r>1?NOMS[r]:"")).join("")}</div>`).join("")}</div>`}
+
+function etat(n){
+ for(let r=0;r<7;r++){const m=T[r].find(m=>m.a===n||m.b===n);if(!m)break;
+  if(!m.s){const adv=m.a===n?m.b:m.a;return `${NOMS[r]} contre ${adv||"adversaire à déterminer"}${m.d?" · "+jour(m.d)+", "+m.h:""}`}
+  if(vainqueur(m)!==n)return `Éliminé${FEMMES.includes(n)?"e":""} au ${NOMS[r].toLowerCase()}`}
+ return "Champion"}
+const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function liste(q){
+ const l=JOUEURS.filter(n=>simple(n).includes(simple(q))).sort((a,b)=>fav.has(b)-fav.has(a));
+ return l.map(n=>`<div class="li">${etoile(n)}<div class="n">${nomTS(n)}<div class="etat">${etat(n)}</div></div></div>`).join("")||`<p class="etat">Aucun joueur trouvé.</p>`}
+
+function rendre(){
+ const tab=$("tab"),x=tab?tab.scrollLeft:0,q=$("q")?$("q").value:"",y=scrollY;
+ $("main").className=vue==="tableau"?"large":"";
+ $("main").innerHTML=vue==="tableau"?tableau():vue==="resultats"?resultats():vue==="surprises"?surprises():vue==="elimines"?elimines():vue==="stats"?stats():vue==="joueurs"?`<input id="q" type="search" placeholder="Chercher un joueur" aria-label="Chercher un joueur"><div id="liste">${liste(q)}</div>`:avenir();
+ if($("q"))$("q").value=q;if($("tab"))$("tab").scrollLeft=x;scrollTo(0,y);
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===vue))}
+function fiche(n){
+ const ms=T.flat().filter(m=>m.a===n||m.b===n).reverse();
+ $("detail").innerHTML=`<h3>${n}</h3><p class="etat">${etat(n)}</p>`+parcours(n)+(ms.filter(m=>m.s).map(m=>{const k=m.a===n?0:1,adv=k?m.a:m.b,g=vainqueur(m)===n,u=surprise(m);
+  return `<div class="li"><div class="n">${g?"✅ Victoire":"❌ Défaite"} contre ${adv} <span class="seed">${RANG[adv]?"#"+RANG[adv]:"NC"}</span><div class="etat">${NOMS[m.r]}${m.d?" · "+jour(m.d):""}${u?" · ⚡ surprise"+(u.n?" ("+places(u.n)+")":""):""}</div></div><b>${m.s[k]}-${m.s[1-k]}</b></div>`}).join("")||`<p class="etat">Aucun résultat pour le moment.</p>`);
+ $("dlg").showModal();$("dlg").scrollTop=0}
+// ouvre l'onglet Tableau sur le match et l'encadre
+function voirTableau(c){const[r,i]=c.dataset.t.split("-");vue="tableau";try{localStorage.setItem("pdc27vue",vue)}catch(e){}rendre();
+ const t=$("tab"),col=$("c"+r),m=col.querySelectorAll(".m")[i];m.style.outline="3px solid #fff";
+ m.scrollIntoView({block:"center",inline:"nearest"});t.scrollLeft+=col.getBoundingClientRect().left-t.getBoundingClientRect().left}
+// stats par match (dartsuk.co.uk) : [tour, moyenne, 180, % aux doubles, meilleure finition], null = non publié
+const MATCHS={"Luke Littler":[[1,102.1,6,64.29,null],[2,96.09,8,null,44]],"Scott Williams":[[1,93.59,4,50,170],[2,93.85,6,60,106]],"Cor Dekker":[[1,null,null,null,null],[2,88.08,3,null,161]],"Kevin Doets":[[1,84.45,4,25,100],[2,100.3,13,null,105]],"Beau Greaves":[[1,94.81,6,37.5,116],[2,97.88,6,null,null]],"Jack Drayton":[[1,89.84,4,39,96],[2,99.12,5,39.4,118]],"Rob Cross":[[1,97.11,6,41,122],[2,98.36,5,null,null]],"Ritchie Edhouse":[[1,92.25,3,58,110],[2,95.48,3,null,116]],"Adam Gawlas":[[1,89.9,6,38,108],[2,94.95,4,null,null]],"Jermaine Wattimena":[[1,91.94,2,60,119],[2,89.56,1,32.1,50]],"Archie Self":[[1,88.31,5,40.7,124],[2,96.0,6,null,null]],"Andrew Gilding":[[1,96.58,5,41,121],[2,92.6,3,31.3,82]],"Martin Schindler":[[1,95.98,6,40.7,114],[2,94.88,4,null,null]],"Krzysztof Ratajski":[[1,97.48,1,37.5,94],[2,93.76,4,null,null]],"Michael Smith":[[1,105.98,7,56,167]],"Raymond Smith":[[1,92.52,8,50,160]],"Callan Rydz":[[1,93.24,4,50,132],[2,90.96,5,33.33,null]],"Luke Humphries":[[1,96.76,1,47,121],[2,98.58,4,null,null]],"Daryl Gurney":[[1,88.41,3,45,97],[2,96.4,2,64.7,136]],"Mensur Suljovic":[[1,88.2,1,53,138]],"Niels Zonneveld":[[1,97.73,7,39,106],[2,88.24,6,null,102]],"Paolo Nebrida":[[1,87.22,2,null,72]],"Danny Noppert":[[1,93.19,null,40.6,132]],"Justin Hood":[[1,93.6,6,45,134],[2,97.18,3,58.8,167]],"Stephen Bunting":[[1,86.2,7,30,120],[2,93.19,4,null,148]],"Lukas Wenig":[[1,82.42,2,31,155]],"Gian van Veen":[[1,100.95,0,75,136],[2,103.64,10,34.62,90]],"Henry Coates":[[1,99.17,4,52.6,160]],"Ross Smith":[[1,99.47,5,58,122]],"Rob Owen":[[1,104.01,5,56,156]],"Gary Anderson":[[1,93.94,5,41,80],[2,98.18,2,47.37,137]],"Dirk van Duijvenbode":[[1,88.92,4,38,129]],"Raymond van Barneveld":[[1,84.73,1,48,86],[2,93.33,1,47.83,125]],"Michael van Gerwen":[[1,96.19,null,60,160]],"Wessel Nijman":[[1,95.55,5,58,144]],"Niko Springer":[[1,91.25,4,36,109]],"Ryuta Arihara":[[1,90.99,2,46.7,147]],"Ryan Joyce":[[1,89.49,2,34.3,147]],"Nitin Kumar":[[1,85.88,2,34.5,120]],"Alan Soutar":[[1,96.69,7,32.1,87]],"Luke Woodhouse":[[1,null,null,null,null]],"Damon Heta":[[1,92.09,4,38,90]],"Dave Chisnall":[[1,88.32,3,null,105]],"Ryan Searle":[[1,95.96,9,36.8,81]],"Man Lok Leung":[[1,90.23,2,39,84]],"Max Hopp":[[1,97.73,7,78.57,155]],"Cam Crabtree":[[1,86.8,null,50,98]],"Keane Barry":[[1,94.46,null,50,124]]};
+const CATS={moy:"Moyenne",tot:"Total de 180",fin:"Meilleure finition",dbl:"% aux doubles"},COL={moy:1,tot:2,dbl:3,fin:4};
+let stCat="moy",stSexe="",stFav=false;
+const sorti=n=>T.some(t=>t.some(m=>m.s&&(m.a===n||m.b===n)&&vainqueur(m)!==n));
+const joues=n=>T.flat().filter(m=>m.s&&(m.a===n||m.b===n)).length;
+// cumul sur le tournoi : moyenne des matchs, somme des 180, meilleure finition
+function cumul(n,cat){const v=MATCHS[n].map(x=>x[COL[cat]]).filter(x=>x!==null);if(!v.length)return null;
+ const somme=v.reduce((a,x)=>a+x,0);return{nb:v.length,v:cat==="tot"?somme:cat==="fin"?Math.max(...v):somme/v.length}}
+function stats(){
+ const tous=Object.keys(MATCHS).filter(n=>!sorti(n));
+ const l=tous.map(n=>({n,c:cumul(n,stCat)})).filter(x=>x.c).sort((a,b)=>b.c.v-a.c.v).map((x,i)=>({...x,rang:i+1})).filter(({n})=>(!stSexe||(FEMMES.includes(n)?"F":"H")===stSexe)&&(!stFav||fav.has(n)));
+ const lignes=l.map(({n,c,rang})=>{const j=joues(n),val=stCat==="moy"?c.v.toFixed(2):stCat==="dbl"?c.v.toFixed(1)+" %":c.v;
+  return `<div class="li"><b>${rang}</b><div class="n">${etoile(n)}${nomTS(n)}<div class="etat">${c.nb<j?"Sur "+c.nb+" match"+(c.nb>1?"s":"")+" sur "+j:c.nb+" match"+(c.nb>1?"s":"")}</div></div><b class="pts">${val}</b></div>`}).join("");
+ const opt=(v,t,c)=>`<option value="${v}" ${v===c?"selected":""}>${t}</option>`;
+ const lice=JOUEURS.filter(n=>!sorti(n)).length;
+ return `<div class="filtres"><select id="stCat" aria-label="Statistique">${Object.entries(CATS).map(([k,v])=>opt(k,v,stCat)).join("")}</select><select id="stSexe" aria-label="Femmes ou hommes">${opt("","H et F",stSexe)}${opt("H","Hommes",stSexe)}${opt("F","Femmes",stSexe)}</select></div>
+ <label class="chk"><input type="checkbox" id="stFav" ${stFav?"checked":""}> Mes joueurs</label>
+ <p class="etat">Cumul sur le tournoi, joueurs en lice : ${tous.length} relevés sur ${lice}. La moyenne est la moyenne des moyennes de match. Source : dartsuk.co.uk, relevé du 22 décembre.</p>`+(lignes||`<p class="etat">Aucun joueur de ce classement ne correspond au filtre.</p>`)}
+// parcours : adversaires possibles tour par tour jusqu'à la finale
+function parcours(n){const i=T[0].findIndex(m=>m.a===n||m.b===n);if(i<0||sorti(n))return"";
+ let h="";for(let r=1;r<7;r++){const moi=T[r][i>>r];if(moi.s)continue;
+  const j=(i>>(r-1))^1,taille=1<<(r-1),l=T[0].slice(j*taille,(j+1)*taille).flatMap(m=>[m.a,m.b]).filter(x=>!sorti(x)).sort((a,b)=>(RANG[a]||999)-(RANG[b]||999));
+  const un=x=>`${lien(x)} <span class="seed">${RANG[x]?"#"+RANG[x]:"NC"}</span>`;
+  h+=`<div class="li"><div class="n"><div class="etat">${NOMS[r]} · ${DATES[r+1]}</div>${l.length===1?"Contre "+un(l[0]):`<details><summary>${l.length} adversaires possibles, dont ${l[0]} (${RANG[l[0]]?"#"+RANG[l[0]]:"NC"})</summary>${l.map(un).join("<br>")}</details>`}</div></div>`}
+ return h?`<h3>Parcours jusqu'à la finale</h3>${h}<h3>Résultats</h3>`:""}
+function ouvrir(c){const[r,i]=c.dataset.h.split("-"),m=T[r][i];$("detail").innerHTML=blocSets(m)+blocSurprise(m)+historique(m.a,m.b);$("dlg").showModal();$("dlg").scrollTop=0}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.t)voirTableau(e.target);else if(e.key==="Enter"&&e.target.dataset.n)fiche(e.target.dataset.n);else if(e.key==="Enter"&&e.target.dataset.h)ouvrir(e.target)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");
+ const nom=e.target.closest("[data-n]");if(nom)return fiche(nom.dataset.n);
+ if(!b){const s=e.target.closest("[data-t]");if(s)return voirTableau(s);const c=e.target.closest("[data-h]");if(c)ouvrir(c);else if(e.target.id==="dlg")$("dlg").close();return}
+ if(b.id==="fermer")return $("dlg").close();
+ if(b.dataset.j){const n=b.dataset.j;fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem("pdc27fav",JSON.stringify([...fav]))}catch(e){}rendre()}
+ else if(b.dataset.v){vue=b.dataset.v;try{localStorage.setItem("pdc27vue",vue)}catch(e){}rendre();scrollTo(0,0)}
+ else if(b.dataset.col){const t=$("tab"),c=$("c"+b.dataset.col);t.scrollTo({left:c.offsetLeft-t.offsetLeft,behavior:"smooth"});const m=c.querySelector(".m");m.scrollIntoView({block:"center",inline:"nearest",behavior:"smooth"})}});
+document.addEventListener("input",e=>{if(e.target.id==="q")$("liste").innerHTML=liste(e.target.value);if(e.target.id==="seul"){seul=e.target.checked;rendre()}if(e.target.id==="stCat"){stCat=e.target.value;rendre()}if(e.target.id==="stSexe"){stSexe=e.target.value;rendre()}if(e.target.id==="stFav"){stFav=e.target.checked;rendre()}});
+rendre();
+</script></body></html>
